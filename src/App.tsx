@@ -778,6 +778,9 @@ export default function App() {
             {APP_NAME} v{APP_VERSION}
           </span>
         </p>
+        <p className="mt-2">
+          Liên hệ: <a href="mailto:lienhe@vhphuoc.io.vn" className="underline">lienhe@vhphuoc.io.vn</a>
+        </p>
       </footer>
 
       {toast && (
