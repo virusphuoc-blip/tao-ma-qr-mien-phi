@@ -79,6 +79,7 @@ log('mở trang với tư cách khách, LPBank chọn sẵn, footer không còn 
 
 // 1. VietQR
 await page.fill('#account', '0123 456-789')
+await page.locator('#account').blur()
 assert.equal(await page.inputValue('#account'), '0123456789')
 await page.fill('#holder', 'Nguyen Van A')
 const open = await payload()
@@ -91,8 +92,13 @@ const body = '00020101021238540010A00000072701240006970449011001234567890208QRIB
 assert.equal(vietqr, body + crc16(body))
 log('VietQR: payload đúng từng trường + CRC-16 ' + vietqr.slice(-4))
 
-// Số tài khoản có chữ: giữ chữ, tự viết hoa, payload chứa đúng tài khoản
-await page.fill('#account', 'abc123xyz')
+// Số tài khoản có chữ: gõ từng ký tự chữ rồi số không bị xóa, payload viết hoa
+await page.fill('#account', '')
+await page.locator('#account').pressSequentially('abc')
+assert.equal(await page.inputValue('#account'), 'abc')
+await page.locator('#account').pressSequentially('123xyz')
+assert.equal(await page.inputValue('#account'), 'abc123xyz')
+await page.locator('#account').blur()
 assert.equal(await page.inputValue('#account'), 'ABC123XYZ')
 const alphaPayload = await payload()
 assert.ok(alphaPayload.includes('0109ABC123XYZ'), 'payload thiếu số tài khoản có chữ: ' + alphaPayload)

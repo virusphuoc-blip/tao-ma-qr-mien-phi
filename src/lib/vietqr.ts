@@ -47,7 +47,7 @@ export function buildVietQR(input: VietQRInput): string {
   const error = validateVietQR(input)
   if (error) throw new Error(error)
   const content = toTransferContent(input.content ?? '')
-  const beneficiary = tlv('00', input.bin) + tlv('01', input.account)
+  const beneficiary = tlv('00', input.bin) + tlv('01', input.account.toUpperCase())
   const body =
     tlv('00', '01') +
     tlv('01', input.amount ? '12' : '11') +

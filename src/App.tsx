@@ -394,13 +394,17 @@ export default function App() {
                 </label>
                 <input
                   id="account"
-                  className="field"
+                  className="field uppercase"
                   inputMode="text"
                   autoComplete="off"
+                  autoCapitalize="characters"
+                  autoCorrect="off"
+                  spellCheck={false}
                   maxLength={19}
                   placeholder="Nhập chữ và số"
                   value={form.account}
-                  onChange={(e) => setField('account', e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 19))}
+                  onChange={(e) => setField('account', e.target.value)}
+                  onBlur={(e) => setField('account', e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 19))}
                 />
               </div>
               <div>

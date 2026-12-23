@@ -55,6 +55,7 @@ describe('VietQR', () => {
   it('số tài khoản có chữ và số tạo được mã', () => {
     const p = parseVietQR(buildVietQR({ bin: '970449', account: 'ABC123XYZ' }))
     expect(p.account).toBe('ABC123XYZ')
+    expect(parseVietQR(buildVietQR({ bin: '970449', account: 'abc123xyz' })).account).toBe('ABC123XYZ')
     expect(p.crcValid).toBe(true)
   })
 
