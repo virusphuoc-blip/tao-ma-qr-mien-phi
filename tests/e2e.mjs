@@ -78,7 +78,7 @@ assert.match(await page.textContent('footer'), /Mọi dữ liệu chỉ xử lý
 log('mở trang với tư cách khách, LPBank chọn sẵn, footer không còn dòng miễn trừ')
 
 // 1. VietQR
-await page.fill('#account', '0123 456-789abc')
+await page.fill('#account', '0123 456-789')
 assert.equal(await page.inputValue('#account'), '0123456789')
 await page.fill('#holder', 'Nguyen Van A')
 const open = await payload()
@@ -90,6 +90,16 @@ const vietqr = await payload()
 const body = '00020101021238540010A00000072701240006970449011001234567890208QRIBFTTA5303704540610000058' + '02VN62160812Tien an trua6304'
 assert.equal(vietqr, body + crc16(body))
 log('VietQR: payload đúng từng trường + CRC-16 ' + vietqr.slice(-4))
+
+// Số tài khoản có chữ: giữ chữ, tự viết hoa, payload chứa đúng tài khoản
+await page.fill('#account', 'abc123xyz')
+assert.equal(await page.inputValue('#account'), 'ABC123XYZ')
+const alphaPayload = await payload()
+assert.ok(alphaPayload.includes('0109ABC123XYZ'), 'payload thiếu số tài khoản có chữ: ' + alphaPayload)
+assert.equal(crc16(alphaPayload.slice(0, -4)), alphaPayload.slice(-4))
+await page.fill('#account', '0123456789')
+assert.equal(await payload(), vietqr)
+log('VietQR: số tài khoản có chữ ABC123XYZ tạo được mã, CRC đúng')
 
 for (const size of [512, 1024, 2048]) {
   await page.click(`[data-size="${size}"]`)

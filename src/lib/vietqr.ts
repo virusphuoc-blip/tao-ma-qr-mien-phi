@@ -38,7 +38,7 @@ export function toTransferContent(text: string): string {
 export function validateVietQR(input: VietQRInput): string | null {
   if (!/^\d{6}$/.test(input.bin)) return 'Vui lòng chọn ngân hàng.'
   if (!input.account) return 'Nhập số tài khoản để tạo mã.'
-  if (!/^\d{4,19}$/.test(input.account)) return 'Số tài khoản chỉ gồm 4–19 chữ số.'
+  if (!/^[A-Za-z0-9]{4,19}$/.test(input.account)) return 'Số tài khoản chỉ gồm 4–19 ký tự chữ và số.'
   if (input.amount && !/^[1-9]\d{0,12}$/.test(input.amount)) return 'Số tiền không hợp lệ.'
   return null
 }

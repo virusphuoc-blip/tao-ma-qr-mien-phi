@@ -174,7 +174,7 @@ export default function CardVisit({ history, notify }: { history: HistoryItem[];
               <label className="label" htmlFor="bc-account">
                 Số tài khoản
               </label>
-              <input id="bc-account" className="field" inputMode="numeric" maxLength={19} value={qr.account} onChange={(e) => setQR('account', e.target.value.replace(/\D/g, ''))} />
+              <input id="bc-account" className="field" inputMode="text" maxLength={19} placeholder="Nhập chữ và số" value={qr.account} onChange={(e) => setQR('account', e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 19))} />
             </div>
             <div>
               <label className="label" htmlFor="bc-amount">

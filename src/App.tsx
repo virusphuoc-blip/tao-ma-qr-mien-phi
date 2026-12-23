@@ -395,12 +395,12 @@ export default function App() {
                 <input
                   id="account"
                   className="field"
-                  inputMode="numeric"
+                  inputMode="text"
                   autoComplete="off"
                   maxLength={19}
-                  placeholder="Chỉ nhập chữ số"
+                  placeholder="Nhập chữ và số"
                   value={form.account}
-                  onChange={(e) => setField('account', e.target.value.replace(/\D/g, ''))}
+                  onChange={(e) => setField('account', e.target.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase().slice(0, 19))}
                 />
               </div>
               <div>

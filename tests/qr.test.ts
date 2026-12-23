@@ -52,8 +52,16 @@ describe('VietQR', () => {
     expect(parseVietQR(payload.replace('0123456789', '0123456780')).crcValid).toBe(false)
   })
 
+  it('số tài khoản có chữ và số tạo được mã', () => {
+    const p = parseVietQR(buildVietQR({ bin: '970449', account: 'ABC123XYZ' }))
+    expect(p.account).toBe('ABC123XYZ')
+    expect(p.crcValid).toBe(true)
+  })
+
   it('từ chối số tài khoản và số tiền không hợp lệ', () => {
-    expect(() => buildVietQR({ bin: '970449', account: '12ab' })).toThrow()
+    expect(() => buildVietQR({ bin: '970449', account: 'ab1' })).toThrow()
+    expect(() => buildVietQR({ bin: '970449', account: '12!?' })).toThrow()
+    expect(() => buildVietQR({ bin: '970449', account: 'A'.repeat(20) })).toThrow()
     expect(() => buildVietQR({ bin: '970449', account: '0123456789', amount: '0' })).toThrow()
     expect(() => buildVietQR({ bin: '97044', account: '0123456789' })).toThrow()
   })
